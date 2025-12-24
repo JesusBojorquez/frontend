@@ -1,0 +1,111 @@
+<h3 class="section-title">Presupuestos por categoría</h3>
+
+<!-- RESUMEN SUPERIOR -->
+<div class="budget-summary">
+  <div class="chip primary">
+    💰 Total presupuestado:
+    <strong>{{ getTotalBudget() | currency:'USD' }}</strong>
+  </div>
+  <div class="chip">
+    📂 Categorías:
+    <strong>{{ getCategoriesCount() }}</strong>
+  </div>
+</div>
+
+<!-- BUSCADOR + BOTÓN NUEVO -->
+<div class="budget-toolbar">
+  <input
+    type="text"
+    placeholder="Buscar categoría..."
+    (input)="onSearchChange($event.target.value)"
+  />
+
+  <button class="btn-add" (click)="openCreateModal()">+ Nuevo presupuesto</button>
+</div>
+
+<div *ngIf="loading" class="loading">Cargando...</div>
+
+<!-- GRÁFICA TIPO BARRAS (debajo del resumen) -->
+<div class="budget-chart" *ngIf="getFilteredBudgets().length">
+  <div class="chart-row" *ngFor="let b of getFilteredBudgets()">
+    <div class="chart-label">
+      <span class="chart-icon">{{ b.icon }}</span>
+      <span>{{ b.category }}</span>
+    </div>
+    <div class="chart-bar-bg">
+      <div class="chart-bar-fill" [style.width]="getPercent(b) + '%'"></div>
+    </div>
+    <div class="chart-value">
+      {{ b.limitAmount | currency:'USD':'symbol':'1.0-0' }}
+    </div>
+  </div>
+</div>
+
+<!-- GRID DE TARJETAS -->
+<div class="budget-grid">
+  <div
+    class="budget-card"
+    *ngFor="let b of getFilteredBudgets(); let i = index"
+    [style.animationDelay]="(i * 0.08) + 's'"
+  >
+    <div class="budget-icon">
+      {{ b.icon }}
+    </div>
+
+    <div class="budget-info">
+      <h4>{{ b.category }}</h4>
+      <p class="limit">
+        {{ b.limitAmount | currency:'USD':'symbol':'1.0-0' }}
+      </p>
+      <small class="percent-label">
+        {{ getPercent(b) }}% del presupuesto total
+      </small>
+    </div>
+
+    <div class="budget-actions">
+      <button class="icon-btn" (click)="openEditModal(b)" title="Editar">
+        ✎
+      </button>
+      <button class="delete-btn" (click)="delete(b.id)" title="Eliminar">
+        ✕
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CREAR / EDITAR -->
+<div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()"></div>
+
+<div class="modal" *ngIf="showModal" (click)="$event.stopPropagation()">
+  <h3>{{ isEditMode ? 'Editar presupuesto' : 'Nuevo presupuesto' }}</h3>
+
+  <form (ngSubmit)="save()">
+
+    <label>Categoría</label>
+    <input
+      type="text"
+      [(ngModel)]="form.category"
+      name="category"
+      required
+    />
+
+    <label>Monto límite mensual</label>
+    <input
+      type="number"
+      [(ngModel)]="form.limitAmount"
+      name="limitAmount"
+      min="0"
+      required
+    />
+
+    <label>Icono</label>
+    <select [(ngModel)]="form.icon" name="icon">
+      <option *ngFor="let i of icons" [value]="i">{{ i }}</option>
+    </select>
+
+    <button class="save-btn" type="submit">
+      {{ isEditMode ? 'Guardar cambios' : 'Guardar' }}
+    </button>
+    <button class="cancel-btn" type="button" (click)="closeModal()">Cancelar</button>
+  </form>
+</div>

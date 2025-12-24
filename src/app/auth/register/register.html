@@ -1,0 +1,39 @@
+<div class="register-container">
+  <h2>Crear Cuenta</h2>
+
+  <form [formGroup]="form" (ngSubmit)="register()">
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Nombre completo</mat-label>
+      <input matInput formControlName="name" placeholder="Juan Pérez">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Correo electrónico</mat-label>
+      <input matInput formControlName="email" type="email" placeholder="ejemplo@gmail.com">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Contraseña</mat-label>
+      <input matInput formControlName="password" type="password">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Confirmar contraseña</mat-label>
+      <input matInput formControlName="confirmarPassword" type="password">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Nombre de la familia</mat-label>
+      <input matInput formControlName="familyName">
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" class="full" type="submit">
+      Registrarse
+    </button>
+
+    <a routerLink="/auth/login" class="login-link">
+      ¿Ya tienes cuenta? Iniciar sesión
+    </a>
+  </form>
+</div>

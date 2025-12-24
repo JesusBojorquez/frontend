@@ -1,0 +1,472 @@
+/* Animación global */
+@keyframes fadeSlideUp {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Título */
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+  margin-bottom: 18px;
+  animation: fadeSlideUp .4s ease;
+}
+
+/* RESUMEN SUPERIOR */
+.deuda-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.06);
+  color: var(--text);
+}
+
+.chip.primary {
+  background: rgba(52, 152, 219, 0.18);
+}
+.chip.green {
+  background: rgba(46, 204, 113, 0.18);
+}
+.chip.red {
+  background: rgba(231, 76, 60, 0.18);
+}
+
+/* PROGRESS GENERAL */
+.deuda-progress {
+  margin-bottom: 18px;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2ecc71, #3498db);
+  border-radius: 999px;
+  transition: width .5s ease;
+}
+
+.bar-label {
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+  opacity: .8;
+}
+
+/* FILTROS SUPERIORES */
+.filters-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.toggle-group {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.toggle-btn {
+  background: rgba(0,0,0,0.06);
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text);
+  transition: .2s ease;
+}
+
+.toggle-btn.small {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.toggle-btn.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* BUSCADOR + ACCIONES */
+.actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 160px;
+}
+
+.search-box input {
+  width: 40%;
+  padding: 8px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: var(--background);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.actions-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+/* BOTONES */
+.btn-add {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s ease;
+  animation: fadeSlideUp .5s ease;
+}
+
+.btn-add:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.btn-secondary {
+  background: rgba(0,0,0,0.06);
+  color: var(--text);
+  border: none;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(0,0,0,0.12);
+}
+
+/* GRID */
+.deuda-grid {
+  display: grid;
+  gap: 16px;
+}
+
+/* Tarjeta premium */
+.deuda-card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+
+  animation: fadeSlideUp .6s ease forwards;
+  transition: transform .25s ease, box-shadow .3s ease;
+}
+
+.deuda-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+/* Avatar / iconito */
+.deuda-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(52, 152, 219, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+/* INFO dentro de la tarjeta */
+.deuda-info {
+  flex: 1;
+}
+
+.deuda-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deuda-info h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.status-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(46, 204, 113, 0.18);
+  color: #27ae60;
+}
+
+.status-badge.pending {
+  background: rgba(241, 196, 15, 0.18);
+  color: #f39c12;
+}
+
+.amount {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 4px 0;
+  color: var(--text);
+}
+
+.deuda-meta {
+  font-size: 12px;
+  opacity: .7;
+}
+
+/* Progreso por deuda */
+.deuda-mini-progress {
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.mini-bar-bg {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2ecc71, #3498db);
+  width: 0;
+  transition: width .5s ease;
+}
+
+.mini-label {
+  font-size: 11px;
+  opacity: .8;
+}
+
+/* Historial */
+.deuda-history {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.deuda-history .history-title {
+  margin: 0 0 4px 0;
+  font-weight: 600;
+}
+
+.deuda-history ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.deuda-history li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* ACCIONES DERECHA */
+.deuda-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+/* Botones icono */
+.icon-btn {
+  background: rgba(0,0,0,0.08);
+  border: none;
+  border-radius: 12px;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(0,0,0,0.16);
+}
+
+/* Botón borrar */
+.delete-btn {
+  background: rgba(255, 80, 80, 0.15);
+  color: #e74c3c;
+  border: none;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: .25s ease;
+  opacity: .8;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+  background: rgba(255, 80, 80, 0.25);
+}
+
+/* MODAL base */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  animation: fadeSlideUp .3s ease;
+}
+
+.modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  background: var(--card);
+  padding: 22px;
+  border-radius: 22px 22px 0 0;
+
+  box-shadow: 0 -6px 20px rgba(0,0,0,0.2);
+  animation: fadeSlideUp .35s ease;
+}
+
+/* versión pequeña para pagos */
+.modal.modal-small {
+  padding: 18px;
+}
+
+.modal-subtitle {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+/* Inputs */
+.modal input, .modal select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: var(--background);
+  color: var(--text);
+  font-size: 14px;
+  transition: .25s ease;
+}
+
+.modal input:focus, .modal select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* Icon picker */
+.icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.icon-option {
+  border: none;
+  border-radius: 12px;
+  padding: 6px 8px;
+  cursor: pointer;
+  background: rgba(0,0,0,0.06);
+  font-size: 18px;
+  transition: .2s ease;
+}
+
+.icon-option.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Botón guardar */
+.save-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.save-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* Botón cancelar */
+.cancel-btn {
+  width: 100%;
+  padding: 12px;
+  background: rgba(0,0,0,0.08);
+  color: var(--text);
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.cancel-btn:hover {
+  background: rgba(0,0,0,0.15);
+}
+
+/* Loading */
+.loading {
+  font-size: 14px;
+  opacity: .8;
+  margin-bottom: 10px;
+}

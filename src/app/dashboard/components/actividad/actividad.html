@@ -1,0 +1,83 @@
+<h3 class="section-title">Actividad Reciente</h3>
+<!-- <p class="category">{{ a.category || 'General' }}</p> -->
+
+<!-- FILTROS -->
+<div class="filtros">
+  <button (click)="setFilter('all')" [class.active]="filter=='all'">Todos</button>
+  <button (click)="setFilter('ingresos')" [class.active]="filter=='ingresos'">Ingresos</button>
+  <button (click)="setFilter('egresos')" [class.active]="filter=='egresos'">Gastos</button>
+</div>
+
+<!-- BOTONES PARA AGREGAR -->
+<div class="acciones">
+  <button class="btn-add" (click)="nuevo('ingreso')">+ Ingreso</button>
+  <button class="btn-add red" (click)="nuevo('egreso')">- Gasto</button>
+</div>
+
+<div *ngIf="loading" class="loading">Cargando...</div>
+<button class="fab" (click)="openModal()">+</button>
+<div class="actividad-grid">
+  
+  <div class="actividad-card" *ngFor="let a of items; let i = index" 
+       [style.animationDelay]="(i * 0.12) + 's'">
+
+    <div class="actividad-icon"
+     [ngClass]="{ ingreso: a.amount > 0, egreso: a.amount < 0 }">
+  {{ a.amount > 0 ? '💰' : '💸' }}
+  </div>
+
+   <div class="actividad-info">
+  <h4>{{ a.text }}</h4>
+  <p class="category">{{ a.category || 'General' }}</p>
+  <p class="time">
+    {{ a.createdAt ? (a.createdAt | date:'short') : 'Sin fecha' }}
+  </p>
+</div>
+
+
+    <div class="actividad-amount" 
+         [ngClass]="{ ingreso: a.amount > 0, egreso: a.amount < 0 }">
+      {{ a.animatedAmount | currency:'USD':'symbol':'1.0-0' }}
+    </div>
+
+    <button class="delete-btn" (click)="delete(a)">✕</button>
+  </div>
+</div>
+<!-- MODAL -->
+<div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()"></div>
+
+<div class="modal" *ngIf="showModal">
+
+  <h3>Nuevo Movimiento</h3>
+
+  <form (ngSubmit)="save()">
+    <label>Categoría</label>
+    <select [(ngModel)]="form.category" name="category">
+      <option value="Comida">🍔 Comida</option>
+      <option value="Transporte">🚗 Transporte</option>
+      <option value="Servicios">💡 Servicios</option>
+      <option value="Ocio">🎮 Ocio</option>
+      <option value="Salud">🩺 Salud</option>
+      <option value="Ahorro">💰 Ahorro</option>
+      <option value="General">📦 General</option>
+    </select>
+
+
+    <label>Descripción</label>
+    <input type="text" [(ngModel)]="form.text" name="text" required />
+
+    <label>Monto</label>
+    <input type="number" [(ngModel)]="form.amount" name="amount" required />
+
+    <label>Tipo</label>
+    <select [(ngModel)]="form.type" name="type">
+      <option value="ingreso">Ingreso</option>
+      <option value="egreso">Egreso</option>
+    </select>
+
+    <button class="save-btn" type="submit">Guardar</button>
+    <button class="cancel-btn" type="button" (click)="closeModal()">Cancelar</button>
+
+  </form>
+</div>
+

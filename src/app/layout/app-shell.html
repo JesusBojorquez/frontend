@@ -1,0 +1,35 @@
+<div class="min-h-screen bg-[var(--bg)] text-[var(--text)] transition-all">
+
+ 
+  <header class="flex items-center justify-between px-6 py-4 bg-[var(--card)] shadow-md">
+    <h1 class="text-2xl font-bold flex items-center gap-2">
+      👨‍👩‍👧‍👦 Finanzas Familiares
+    </h1>
+
+    <div class="flex items-center gap-3">
+
+      
+      <button
+        class="px-4 py-2 rounded-full bg-[var(--primary)] text-white shadow hover:opacity-90 transition"
+        (click)="theme.toggleTheme()">
+        {{ theme.isDark() ? '☀️ Claro' : '🌙 Oscuro' }}
+      </button>
+
+      
+      <button 
+      *ngIf="isLoggedIn()" 
+      (click)="logout()" 
+      class="logout-btn">
+      Cerrar sesión
+    </button>
+
+
+    </div>
+  </header>
+
+
+  <main class="p-6">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

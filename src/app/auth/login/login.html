@@ -1,0 +1,24 @@
+<div class="login-container">
+  <h2>Iniciar Sesión</h2>
+
+  <form [formGroup]="form" (ngSubmit)="login()">
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Correo electrónico</mat-label>
+      <input matInput formControlName="email" type="email" placeholder="ejemplo@gmail.com">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Contraseña</mat-label>
+      <input matInput formControlName="password" type="password" placeholder="********">
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" class="full" type="submit">
+      Entrar
+    </button>
+
+    <a routerLink="/auth/register" class="register-link">
+      ¿No tienes cuenta? Crear una
+    </a>
+  </form>
+</div>

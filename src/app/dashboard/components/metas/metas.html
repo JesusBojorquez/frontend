@@ -1,0 +1,143 @@
+<h2 class="title">Metas Familiares</h2>
+<div class="order-box">
+  <label>Ordenar por:</label>
+  <select [(ngModel)]="orderMode" (change)="applyOrder()">
+    <option value="none">Sin orden</option>
+    <option value="percentDesc">Mayor porcentaje</option>
+    <option value="percentAsc">Menor porcentaje</option>
+    <option value="faltanteAsc">Menos faltante</option>
+    <option value="faltanteDesc">Más faltante</option>
+    <option value="newest">Más nuevas primero</option>
+    <option value="oldest">Más antiguas primero</option>
+  </select>
+</div>
+
+<div *ngIf="successMsg" class="toast-success">
+  {{ successMsg }}
+</div>
+
+<!-- BOTÓN CREAR META -->
+<button class="add-meta-btn" *ngIf="canManage()" (click)="openModalCreate()">
+  ➕ Crear nueva meta
+</button>
+
+<!-- TARJETAS -->
+<div class="goals-grid">
+  <div class="goal-card" *ngFor="let g of goals">
+
+    <div class="card-header">
+      <div class="icon">{{ g.icon }}</div>
+
+      <div class="meta-actions" *ngIf="canManage()">
+        <button class="edit-btn" (click)="openModalEdit(g)">✏</button>
+        <button class="delete-btn" (click)="deleteMeta(g)">🗑</button>
+      </div>
+    </div>
+
+    <div class="info">
+      <h4>{{ g.title }}</h4>
+      <p>${{ g.saved | number:'1.0-0' }} / ${{ g.target | number:'1.0-0' }}</p>
+    </div>
+
+    <div class="progress">
+      <div class="bar" [style.width.%]="getPercent(g)"></div>
+    </div>
+
+    <div class="percent">{{ getPercent(g) | number:'1.0-0' }}%</div>
+
+    <!-- BOTONES DE ABAJO -->
+    <div class="meta-buttons" *ngIf="canManage()">
+      <button class="abono-btn" (click)="openAbonoModal(g)">💵 Abonar</button>
+      <button class="history-btn" (click)="openHistory(g)">📜 Historial</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL CREAR / EDITAR -->
+<!-- ========================================================= -->
+<div class="modal-backdrop" *ngIf="showModal">
+  <div class="modal">
+
+    <h3>{{ isEditing ? "Editar Meta" : "Nueva Meta" }}</h3>
+
+    <label>Título</label>
+    <input type="text" [(ngModel)]="newMeta.title">
+
+    <label>Objetivo ($)</label>
+    <input type="number" [(ngModel)]="newMeta.target">
+
+    <label>Ahorrado inicial ($)</label>
+    <input type="number" [(ngModel)]="newMeta.saved">
+
+    <label>Icono</label>
+
+    <div class="icon-selector-container">
+      <input
+        type="text"
+        [(ngModel)]="newMeta.icon"
+        readonly
+        class="icon-input"
+        (click)="toggleIconMenu()"
+      >
+
+      <div class="icon-menu" *ngIf="showIconMenu">
+        <div class="icon-option" *ngFor="let ic of iconList" (click)="selectIcon(ic)">
+          {{ ic }}
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="save-btn" (click)="saveMeta()">Guardar</button>
+      <button class="cancel-btn" (click)="closeModal()">Cancelar</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL ABONAR -->
+<!-- ========================================================= -->
+<div class="modal-backdrop" *ngIf="showAbonoModal">
+  <div class="modal">
+
+    <h3>Agregar Abono</h3>
+
+    <label>Monto a abonar ($)</label>
+    <input type="number" [(ngModel)]="abonoCantidad">
+
+    <div class="modal-actions">
+      <button class="save-btn" (click)="guardarAbono()">Abonar</button>
+      <button class="cancel-btn" (click)="closeAbonoModal()">Cancelar</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL HISTORIAL -->
+<!-- ========================================================= -->
+<div class="modal-backdrop" *ngIf="showHistoryModal">
+  <div class="modal">
+
+    <h3>Historial de aportes</h3>
+
+    <div *ngIf="aportaciones.length === 0">
+      <p>No hay aportes registrados.</p>
+    </div>
+
+    <div *ngFor="let a of aportaciones" class="aporte-item">
+      <p><strong>Monto:</strong> ${{ a.amount }}</p>
+      <p><strong>Fecha:</strong> {{ a.date | date:'short' }}</p>
+      <p *ngIf="a.note"><strong>Nota:</strong> {{ a.note }}</p>
+      <hr>
+    </div>
+
+    <div class="modal-actions">
+      <button class="cancel-btn" (click)="closeHistoryModal()">Cerrar</button>
+    </div>
+
+  </div>
+</div>

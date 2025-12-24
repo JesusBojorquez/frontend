@@ -1,0 +1,245 @@
+<h3 class="section-title">Deudas Internas</h3>
+
+<!-- RESUMEN SUPERIOR -->
+<div class="deuda-resumen">
+  <div class="chip primary">
+    💰 Total deuda:
+    <strong>{{ getTotalDebt() | currency:'USD' }}</strong>
+  </div>
+  <div class="chip green">
+    ✅ Pagado:
+    <strong>{{ getTotalPaid() | currency:'USD' }}</strong>
+  </div>
+  <div class="chip red">
+    ⏳ Pendiente:
+    <strong>{{ getRemaining() | currency:'USD' }}</strong>
+  </div>
+</div>
+
+<div class="deuda-progress">
+  <div class="bar-bg">
+    <div class="bar-fill" [style.width]="getProgressPercent() + '%'"></div>
+  </div>
+  <span class="bar-label">{{ getProgressPercent() }}% pagado</span>
+</div>
+
+<!-- FILTROS + EXPORT -->
+<div class="filters-row">
+  <div class="toggle-group">
+    <button
+      class="toggle-btn"
+      [class.active]="filterStatus === 'all'"
+      (click)="setStatusFilter('all')"
+    >
+      Todas
+    </button>
+    <button
+      class="toggle-btn"
+      [class.active]="filterStatus === 'pending'"
+      (click)="setStatusFilter('pending')"
+    >
+      Pendientes
+    </button>
+    <button
+      class="toggle-btn"
+      [class.active]="filterStatus === 'paid'"
+      (click)="setStatusFilter('paid')"
+    >
+      Pagadas
+    </button>
+  </div>
+
+  <div class="toggle-group">
+    <button
+      class="toggle-btn small"
+      [class.active]="sortMode === 'amountDesc'"
+      (click)="setSortMode('amountDesc')"
+      title="Mayor monto primero"
+    >
+      ⬆ Monto
+    </button>
+    <button
+      class="toggle-btn small"
+      [class.active]="sortMode === 'amountAsc'"
+      (click)="setSortMode('amountAsc')"
+      title="Menor monto primero"
+    >
+      ⬇ Monto
+    </button>
+    <button
+      class="toggle-btn small"
+      [class.active]="sortMode === 'none'"
+      (click)="setSortMode('none')"
+      title="Sin orden"
+    >
+      Reset
+    </button>
+  </div>
+</div>
+
+<div class="actions-row">
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Buscar por nombre o icono..."
+      (input)="onSearchChange($event.target.value)"
+    />
+  </div>
+
+  <div class="actions-buttons">
+    <button class="btn-secondary" (click)="exportCSV()">⬇ Exportar CSV</button>
+    <button class="btn-add" (click)="openCreateModal()">+ Nueva Deuda</button>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading">Cargando...</div>
+
+<!-- LISTA DE DEUDAS -->
+<div class="deuda-grid">
+  <div class="deuda-card"
+       *ngFor="let d of getFilteredItems(); let i = index"
+       [style.animationDelay]="(i * 0.08) + 's'">
+
+    <!-- Avatar / iconito -->
+    <div class="deuda-avatar">
+      {{ d.icon || '🤝' }}
+    </div>
+
+    <div class="deuda-info">
+      <div class="deuda-header">
+        <h4>{{ d.payer }} debe</h4>
+        <span class="status-badge" *ngIf="isPaid(d)">✔ Pagada</span>
+        <span class="status-badge pending" *ngIf="!isPaid(d)">⏳ Pendiente</span>
+      </div>
+
+      <p class="amount">{{ d.amount | currency:'USD' }}</p>
+      <small>
+        Cada uno aporta:
+        <strong>{{ d.eachAmount | currency:'USD' }}</strong>
+        · Personas: {{ d.numMembers }}
+      </small>
+
+      <!-- Progreso de esta deuda -->
+      <div class="deuda-mini-progress">
+        <div class="mini-bar-bg">
+          <div class="mini-bar-fill" [style.width]="getDebtProgress(d) + '%'"></div>
+        </div>
+        <span class="mini-label">
+          {{ d.paid || 0 | currency:'USD' }} pagado ({{ getDebtProgress(d) }}%)
+        </span>
+      </div>
+
+      <!-- Historial de pagos -->
+      <div class="deuda-history" *ngIf="getPayments(d).length">
+        <p class="history-title">Historial de pagos:</p>
+        <ul>
+          <li *ngFor="let p of getPayments(d)">
+            <span>{{ p.date | date:'shortDate' }}</span>
+            <strong>{{ p.amount | currency:'USD' }}</strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="deuda-actions">
+      <button class="icon-btn" (click)="openPaymentModal(d)" title="Registrar pago">
+        💰
+      </button>
+      <button class="icon-btn" (click)="openEditModal(d)" title="Editar deuda">
+        ✎
+      </button>
+      <button class="delete-btn" (click)="delete(d.id!)" title="Eliminar">
+        ✕
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CREAR / EDITAR -->
+<div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()"></div>
+
+<div class="modal" *ngIf="showModal" (click)="$event.stopPropagation()">
+  <h3>{{ isEditMode ? 'Editar Deuda' : 'Nueva Deuda' }}</h3>
+
+  <form (ngSubmit)="save()">
+
+    <label>¿Quién debe?</label>
+    <input type="text" [(ngModel)]="form.payer" name="payer" required />
+
+    <label>Monto total</label>
+    <input
+      type="number"
+      [(ngModel)]="form.amount"
+      name="amount"
+      required
+      (ngModelChange)="onAmountChange()"
+    />
+
+    <label>¿Cuántas personas participan?</label>
+    <input
+      type="number"
+      [(ngModel)]="form.numMembers"
+      name="numMembers"
+      min="1"
+      required
+      (ngModelChange)="onMembersChange()"
+    />
+
+    <label>Monto por persona (auto)</label>
+    <input type="number" [value]="form.eachAmount" readonly />
+
+    <!-- Iconos -->
+    <label>Icono</label>
+    <div class="icon-picker">
+      <button
+        type="button"
+        class="icon-option"
+        *ngFor="let ic of icons"
+        [class.active]="form.icon === ic"
+        (click)="form.icon = ic"
+      >
+        {{ ic }}
+      </button>
+    </div>
+
+    <button class="save-btn" type="submit">
+      {{ isEditMode ? 'Guardar cambios' : 'Guardar' }}
+    </button>
+    <button class="cancel-btn" type="button" (click)="closeModal()">Cancelar</button>
+
+  </form>
+</div>
+
+<!-- MODAL PAGOS -->
+<div class="modal-backdrop" *ngIf="showPaymentModal" (click)="closePaymentModal()"></div>
+
+<div class="modal modal-small" *ngIf="showPaymentModal" (click)="$event.stopPropagation()">
+  <h3>Registrar pago</h3>
+
+  <p class="modal-subtitle" *ngIf="paymentDebt">
+    Para: <strong>{{ paymentDebt.payer }}</strong>
+  </p>
+
+  <form (ngSubmit)="savePayment()">
+
+    <label>Monto del pago</label>
+    <input
+      type="number"
+      [(ngModel)]="paymentForm.amount"
+      name="paymentAmount"
+      required
+    />
+
+    <label>Fecha</label>
+    <input
+      type="date"
+      [(ngModel)]="paymentForm.date"
+      name="paymentDate"
+    />
+
+    <button class="save-btn" type="submit">Guardar pago</button>
+    <button class="cancel-btn" type="button" (click)="closePaymentModal()">Cancelar</button>
+
+  </form>
+</div>

@@ -1,0 +1,89 @@
+<h3 class="section-title">Resumen general</h3>
+
+<div class="summary-grid">
+
+  <!-- Presupuesto -->
+  <div class="summary-card">
+    <div class="icon icon-green">
+      💰
+    </div>
+
+    <div class="info">
+      <h4>Presupuesto total</h4>
+      <p class="amount">${{ totalBudget | number:'1.0-0' }}</p>
+
+      <div class="progress">
+        <div class="progress-bar green" [style.width.%]="getPercent(totalSpent, totalBudget)"></div>
+      </div>
+
+      <p class="percent">{{ getPercent(totalSpent, totalBudget) }}% usado</p>
+    </div>
+  </div>
+
+  <!-- Gastos -->
+  <div class="summary-card">
+    <div class="icon icon-red">
+      🧾
+    </div>
+
+    <div class="info">
+      <h4>Gasto total</h4>
+      <p class="amount">${{ totalSpent | number:'1.0-0' }}</p>
+
+      <div class="progress">
+        <div class="progress-bar red" [style.width.%]="getPercent(totalSpent, totalBudget)"></div>
+      </div>
+
+      <p class="percent">{{ getPercent(totalSpent, totalBudget) }}% del presupuesto</p>
+    </div>
+  </div>
+
+  <!-- Ahorro -->
+  <div class="summary-card">
+    <div class="icon icon-blue">
+      💎
+    </div>
+
+    <div class="info">
+      <h4>Ahorro total</h4>
+      <p class="amount">${{ totalSaved | number:'1.0-0' }}</p>
+
+      <div class="progress">
+        <div class="progress-bar blue" [style.width.%]="getPercent(totalSaved, totalBudget)"></div>
+      </div>
+
+      <p class="percent">{{ getPercent(totalSaved, totalBudget) }}% del objetivo</p>
+    </div>
+  </div>
+
+  <!-- Deudas -->
+  <div class="summary-card">
+    <div class="icon icon-orange">
+      ⚠️
+    </div>
+
+    <div class="info">
+      <h4>Deudas internas</h4>
+      <p class="amount">${{ totalDebt | number:'1.0-0' }}</p>
+
+      <div class="progress">
+        <div class="progress-bar orange" [style.width.%]="getPercent(totalDebt, totalBudget)"></div>
+      </div>
+
+      <p class="percent">{{ getPercent(totalDebt, totalBudget) }}% del presupuesto</p>
+    </div>
+  </div>
+    <h3 class="section-title">Gastos por categoría</h3>
+
+    <div class="summary-grid">
+      <div class="summary-card" *ngFor="let c of categories">
+        <div class="icon icon-orange">📦</div>
+
+        <div class="info">
+          <h4>{{ c.category }}</h4>
+          <p class="amount">${{ c.total | number:'1.0-0' }}</p>
+        </div>
+      </div>
+    </div>
+
+</div>
